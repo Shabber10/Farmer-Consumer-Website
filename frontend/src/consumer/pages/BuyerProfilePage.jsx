@@ -178,7 +178,7 @@ const BuyerProfilePage = () => {
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto px-3.5 py-3 space-y-2.5 pb-28">
+    <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-3 pb-28 md:pb-10">
       {/* Compact Top Navigation Bar */}
       <div className="flex items-center justify-between">
         <button

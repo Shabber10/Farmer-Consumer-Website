@@ -51,7 +51,7 @@ const FarmerReviews = () => {
   const total = summary?.total_reviews || 0;
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-3.5 py-3 space-y-3 pb-24">
+    <div className="w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 pb-24 md:pb-10">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>

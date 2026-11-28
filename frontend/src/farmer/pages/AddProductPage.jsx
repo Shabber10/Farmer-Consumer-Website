@@ -158,7 +158,7 @@ const AddProductPage = () => {
   };
 
   return (
-    <div className="w-full max-w-2xl min-w-0 overflow-x-hidden mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-5 pb-20 md:pb-8">
+    <div className="w-full max-w-4xl min-w-0 overflow-x-hidden mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 pb-24 md:pb-10">
       {/* Top Bar */}
       <div className="flex items-center space-x-3">
         <BackButton fallbackPath="/farmer/products" variant="circle" />
@@ -483,7 +483,7 @@ const AddProductPage = () => {
           disabled={submitting || uploading}
           className="w-full mt-2 bg-kisan-primary text-white py-3.5 rounded-xl font-bold text-sm shadow-md hover:bg-kisan-dark transition-all disabled:opacity-50"
         >
-          {submitting ? 'Publishing Produce...' : t('saveProduct')}
+          {submitting ? 'Publishing Product...' : t('saveProduct')}
         </button>
       </form>
     </div>

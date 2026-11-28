@@ -242,7 +242,7 @@ const FarmerCommunities = () => {
   }
 
   return (
-    <div className="relative max-w-5xl mx-auto px-4 py-5 space-y-5 pb-24 md:pb-8">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 pb-24 md:pb-10">
       <PageBackground image={bg7} />
 
       {toast && (
@@ -346,7 +346,7 @@ const FarmerCommunities = () => {
               <div ref={mapContainerRef} className="w-full h-80 rounded-2xl overflow-hidden z-0" />
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {communities.map((c) => {
                 const isSelected = selectedIds.includes(c.id);
                 return (
@@ -555,7 +555,7 @@ const FarmerCommunities = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-kisan-dark mb-1">Select Produce *</label>
+              <label className="block text-xs font-bold text-kisan-dark mb-1">Select Product *</label>
               <select
                 value={campaignForm.product_id}
                 onChange={(e) => handleProductChange(e.target.value)}

@@ -50,7 +50,7 @@ const FarmerDashboard = () => {
   };
 
   return (
-    <div className="relative max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6 pb-20 md:pb-8">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 pb-20 md:pb-10">
       <PageBackground image={bg7} />
       {/* Welcome Banner */}
       <div className="bg-gradient-to-r from-kisan-primary to-kisan-dark rounded-3xl p-6 sm:p-8 text-white shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">

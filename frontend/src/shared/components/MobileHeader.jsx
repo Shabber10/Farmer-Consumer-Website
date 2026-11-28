@@ -81,7 +81,7 @@ const MobileHeader = ({ title, showBack = false }) => {
   const farmerLinks = [
     { to: '/farmer', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/farmer/products', label: 'My Products', icon: Sprout },
-    { to: '/farmer/add-product', label: 'Add Produce', icon: PlusCircle },
+    { to: '/farmer/add-product', label: 'Add Product', icon: PlusCircle },
     { to: '/farmer/orders', label: 'Orders', icon: Package },
     { to: '/farmer/communities', label: 'Apartments', icon: Users },
     { to: '/farmer/profile', label: 'Profile', icon: LayoutDashboard },

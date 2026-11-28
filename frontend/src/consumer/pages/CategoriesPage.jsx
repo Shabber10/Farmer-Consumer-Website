@@ -30,7 +30,7 @@ const CategoriesPage = () => {
   useAutoRefresh(fetchCategories, 15000);
 
   return (
-    <div className="relative max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6 pb-24 md:pb-8">
+    <div className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 pb-24 md:pb-10">
       <PageBackground image={bg6} />
       <div>
         <BackButton fallbackPath="/buyer" label="Back to Marketplace" className="mb-4" />
@@ -45,7 +45,7 @@ const CategoriesPage = () => {
           <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-kisan-primary"></div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {categories.map((c) => (
             <div
               key={c.id}

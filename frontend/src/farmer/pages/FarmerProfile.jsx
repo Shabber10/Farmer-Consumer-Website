@@ -157,7 +157,7 @@ const FarmerProfile = () => {
   };
 
   return (
-    <div className="w-full max-w-lg mx-auto px-3.5 py-3 space-y-2.5 pb-28">
+    <div className="w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-3 pb-28 md:pb-10">
       {/* Top Status Badge (single back button is in MobileHeader) */}
       <div className="flex items-center justify-end">
         <span className="inline-flex items-center text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/80">

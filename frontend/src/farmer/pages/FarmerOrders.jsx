@@ -154,7 +154,7 @@ const FarmerOrders = () => {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full max-w-6xl min-w-0 overflow-x-hidden mx-auto px-4 py-5 sm:py-8 space-y-4 pb-24 md:pb-8"
+      className="relative w-full max-w-7xl min-w-0 overflow-x-hidden mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-4 pb-24 md:pb-10"
     >
       <PageBackground image={bg7} />
 

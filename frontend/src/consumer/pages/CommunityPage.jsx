@@ -151,7 +151,7 @@ const CommunityPage = () => {
   });
 
   return (
-    <div className="relative w-full max-w-4xl min-w-0 overflow-x-hidden mx-auto px-3 sm:px-4 py-5 space-y-5 pb-24 md:pb-8">
+    <div className="relative w-full max-w-6xl min-w-0 overflow-x-hidden mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 pb-24 md:pb-10">
       <PageBackground image={bg6} />
       <BackButton fallbackPath="/buyer" label="Marketplace" />
 

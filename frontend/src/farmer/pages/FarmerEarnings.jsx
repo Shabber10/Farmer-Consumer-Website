@@ -42,7 +42,7 @@ const FarmerEarnings = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6 pb-20 md:pb-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 pb-20 md:pb-10">
       <div>
         <BackButton fallbackPath="/farmer" label="Back to Dashboard" className="mb-4" />
       </div>

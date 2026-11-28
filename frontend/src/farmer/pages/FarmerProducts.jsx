@@ -93,7 +93,7 @@ const FarmerProducts = () => {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 pb-24 md:pb-10">
+    <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 pb-24 md:pb-10">
       {/* Compact Top Header */}
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
@@ -132,7 +132,7 @@ const FarmerProducts = () => {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 w-full">
           {products.map((p) => {
             const hasValidImg = p.image_url && p.image_url !== '/placeholder-produce.jpg';
             return (

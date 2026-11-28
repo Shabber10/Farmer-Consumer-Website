@@ -84,7 +84,7 @@ const CartPage = () => {
   const remainingForFree = Math.max(0, freeDeliveryThreshold - cart.subtotal);
 
   return (
-    <div className="relative max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6 pb-24 md:pb-8">
+    <div className="relative max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 pb-24 md:pb-10">
       <PageBackground image={bg8} />
       <div>
         <BackButton fallbackPath="/buyer" label="Continue Shopping" className="mb-4" />
@@ -132,9 +132,9 @@ const CartPage = () => {
               )}
 
               <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-sm text-kisan-dark truncate">
+                <Link to={`/buyer/products/${item.product?.slug || item.product_id}`} className="font-bold text-sm text-kisan-dark hover:text-kisan-primary truncate block">
                   {getLocalizedProductName(item.product?.name, language)}
-                </h3>
+                </Link>
                 <p className="text-[11px] text-kisan-muted truncate kd-noun">{item.product?.farm_name}</p>
                 <div className="mt-1 flex items-baseline space-x-1">
                   <span className="text-xs font-bold text-kisan-dark">₹{item.unit_price.toFixed(2)}</span>
