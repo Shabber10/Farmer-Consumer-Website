@@ -27,7 +27,7 @@ const MobileHeader = ({ title, showBack = false }) => {
   const canGoBack = showBack || !isRoot;
 
   useEffect(() => {
-    if (!isAuthenticated || role !== 'buyer') return;
+    if (!isAuthenticated || !['buyer', 'farmer'].includes(role)) return;
     let active = true;
     const fetchNotifs = async () => {
       try {
@@ -140,28 +140,28 @@ const MobileHeader = ({ title, showBack = false }) => {
         {/* Right: Cart (desktop buyer), Notifications, Language, Logout */}
         <div className="flex items-center justify-end space-x-2 flex-shrink-0">
           {isAuthenticated && role === 'buyer' && (
-            <>
-              <Link
-                to="/buyer/cart"
-                className="hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-kisan-primary border border-emerald-200 text-xs font-extrabold"
-              >
-                <ShoppingCart className="w-3.5 h-3.5" />
-                <span>Cart ({cart?.item_count || 0})</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => setShowNotifs((v) => !v)}
-                className="relative p-1.5 rounded-full bg-kisan-light text-kisan-primary border border-kisan-secondary/30"
-                aria-label="Notifications"
-              >
-                <Bell className="w-4 h-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </span>
-                )}
-              </button>
-            </>
+            <Link
+              to="/buyer/cart"
+              className="hidden md:flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-kisan-primary border border-emerald-200 text-xs font-extrabold"
+            >
+              <ShoppingCart className="w-3.5 h-3.5" />
+              <span>Cart ({cart?.item_count || 0})</span>
+            </Link>
+          )}
+          {isAuthenticated && ['buyer', 'farmer'].includes(role) && (
+            <button
+              type="button"
+              onClick={() => setShowNotifs((v) => !v)}
+              className="relative p-1.5 rounded-full bg-kisan-light text-kisan-primary border border-kisan-secondary/30"
+              aria-label="Notifications"
+            >
+              <Bell className="w-4 h-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </button>
           )}
 
           <button
@@ -187,10 +187,12 @@ const MobileHeader = ({ title, showBack = false }) => {
         </div>
       </div>
 
-      {showNotifs && isAuthenticated && role === 'buyer' && (
+      {showNotifs && isAuthenticated && ['buyer', 'farmer'].includes(role) && (
         <div className="max-w-md ml-auto mt-2 bg-white rounded-2xl border border-kisan-border shadow-xl p-3 space-y-2 text-left">
           <div className="flex items-center justify-between pb-1.5 border-b border-gray-100">
-            <span className="text-xs font-extrabold text-kisan-dark">Apartment &amp; Order Alerts</span>
+            <span className="text-xs font-extrabold text-kisan-dark">
+              {role === 'farmer' ? 'Farm Order & Campaign Alerts' : 'Apartment & Order Alerts'}
+            </span>
             <div className="flex items-center space-x-2">
               {unreadCount > 0 && (
                 <button type="button" onClick={handleMarkAllRead} className="text-[10px] font-bold text-kisan-primary">
@@ -216,7 +218,7 @@ const MobileHeader = ({ title, showBack = false }) => {
                       api.patch(`/api/notifications/${n.id}/read`).catch(() => {});
                       setUnreadCount((c) => Math.max(0, c - 1));
                     }
-                    navigate('/buyer/community');
+                    navigate(role === 'farmer' ? '/farmer/orders' : '/buyer/community');
                   }}
                   className={`w-full text-left py-2 px-1.5 rounded-lg ${n.is_read ? 'opacity-70' : 'bg-emerald-50/60'}`}
                 >

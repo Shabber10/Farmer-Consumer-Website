@@ -139,7 +139,7 @@ function AppContent() {
     <MobilePhoneFrame>
       <div className="flex flex-col min-h-screen min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-kisan-bg text-kisan-text">
         {!isAuthOrOnboarding && <MobileHeader />}
-        <main className={`flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden ${keyboardOpen ? 'pb-[45vh]' : isAuthenticated ? 'pb-24 sm:pb-28' : 'pb-0'}`}>
+        <main className={`flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden ${keyboardOpen ? 'pb-[45vh]' : isAuthenticated ? 'pb-24 sm:pb-28 md:pb-8' : 'pb-0'}`}>
           <Routes>
           {/* Landing / Root */}
           <Route path="/" element={<RootRedirect />} />
