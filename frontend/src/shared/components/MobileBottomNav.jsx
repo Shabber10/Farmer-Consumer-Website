@@ -216,7 +216,7 @@ const MobileBottomNav = () => {
   // Admin
   return (
     <nav 
-      className="fixed bottom-0 left-0 right-0 z-50 bg-purple-900 text-white px-3 pt-2 shadow-lg"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-purple-900 text-white px-3 pt-2 shadow-lg"
       style={{
         paddingBottom: 'max(0.875rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem))',
         paddingLeft: 'max(0.75rem, env(safe-area-inset-left, 0px))',
