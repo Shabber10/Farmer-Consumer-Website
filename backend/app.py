@@ -4,7 +4,7 @@ import sys
 # Ensure backend package resolves
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from flask import Flask, send_from_directory, jsonify
+from flask import Flask, send_from_directory, jsonify, request
 from sqlalchemy import inspect, text
 from backend.config import Config
 from backend.extensions import db, jwt, cors
@@ -105,6 +105,11 @@ def create_app(config_class=Config):
 
     @app.errorhandler(404)
     def not_found(e):
+        if request.path.startswith('/api/') or request.path.startswith('/uploads/'):
+            return jsonify({'error': 'Endpoint not found'}), 404
+        index_file = os.path.join(dist_dir, 'index.html')
+        if os.path.isfile(index_file):
+            return send_from_directory(dist_dir, 'index.html'), 200
         return jsonify({'error': 'Endpoint not found'}), 404
 
     @app.errorhandler(500)

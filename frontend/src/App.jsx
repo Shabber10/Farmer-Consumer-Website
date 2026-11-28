@@ -53,6 +53,34 @@ import {
 import { AdminDashboard } from './admin';
 
 // Root redirect handler based on auth state
+class AppErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center space-y-3">
+          <h2 className="text-lg font-extrabold text-kisan-dark">Something went wrong</h2>
+          <p className="text-xs text-kisan-muted">Please refresh the page or return to the home screen.</p>
+          <button
+            type="button"
+            onClick={() => window.location.assign('/')}
+            className="px-4 py-2 bg-kisan-primary text-white text-xs font-bold rounded-xl"
+          >
+            Reload App
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const RootRedirect = () => {
   const { isAuthenticated, role, loading } = useAuth();
 
@@ -140,6 +168,7 @@ function AppContent() {
       <div className="flex flex-col min-h-screen min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-kisan-bg text-kisan-text">
         {!isAuthOrOnboarding && <MobileHeader />}
         <main className={`flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden ${keyboardOpen ? 'pb-[45vh]' : isAuthenticated ? 'pb-24 sm:pb-28 md:pb-8' : 'pb-0'}`}>
+          <AppErrorBoundary>
           <Routes>
           {/* Landing / Root */}
           <Route path="/" element={<RootRedirect />} />
@@ -251,6 +280,7 @@ function AppContent() {
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </AppErrorBoundary>
       </main>
       <MobileBottomNav />
     </div>
